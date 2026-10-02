@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="A secure India-focused communication platform connecting citizens with authorized responders through jurisdiction-aware workflows."
+  >
+
+  <title>PoliceConnect | Secure citizen communication</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- DEMO / SAFETY BANNER -->
+    <div class="demo-banner" role="status">
+      <i data-lucide="flask-conical"></i>
+      <span>
+        <strong>Development demo:</strong>
+        personnel and service data shown here are synthetic and are not real police personnel.
+      </span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="PoliceConnect home">
+        <span class="brand-mark">
+          <i data-lucide="shield-check"></i>
+        </span>
+        <span>police<span>connect</span></span>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="security-note">
+          <i data-lucide="lock-keyhole"></i>
+          No citizen account required
+        </span>
+
+        <button
+          class="icon-button"
+          id="help-button"
+          type="button"
+          aria-label="Open help"
+          title="Help"
+        >
+          <i data-lucide="circle-help"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+
+      <!-- EMERGENCY NOTICE -->
+      <section class="emergency-banner" aria-label="Emergency information">
+        <div class="emergency-icon">
+          <i data-lucide="triangle-alert"></i>
+        </div>
+
+        <div>
+          <strong>Immediate danger?</strong>
+          <p>
+            Do not wait for an in-app response.
+            Call <a href="tel:112">112</a> for emergency assistance.
+          </p>
+        </div>
+      </section>
+
+      <!-- HERO -->
+      <section class="hero-section">
+
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="live-dot"></span>
+            India-wide civic communication platform
+          </p>
+
+          <h1>
+            A secure way to<br>
+            <em>reach the right responder.</em>
+          </h1>
+
+          <p class="hero-lede">
+            Start a communication session through a jurisdiction-aware
+            workflow without requiring a citizen account or unnecessary
+            personal information at the beginning.
+          </p>
+
+          <div class="trust-row">
+            <span>
+              <i data-lucide="lock-keyhole"></i>
+              Privacy-conscious by design
+            </span>
+
+            <span>
+              <i data-lucide="map"></i>
+              Jurisdiction-aware
+            </span>
+
+            <span>
+              <i data-lucide="shield-check"></i>
+              Authorization required for real deployment
+            </span>
+          </div>
+        </div>
+
+        <!-- LOCATION / JURISDICTION SELECTION -->
+        <div class="intake-panel reveal reveal-delay">
+
+          <div class="panel-topline">
+            <span>01 / 04</span>
+            <span>Select jurisdiction</span>
+          </div>
+
+          <h2>Where do you need help?</h2>
+
+          <p class="panel-intro">
+            Select the relevant location so the platform can determine
+            the appropriate service hierarchy.
+          </p>
+
+          <!-- STATE -->
+          <label class="field-label" for="state-select">
+            State / Union Territory
+          </label>
+
+          <div class="select-wrap">
+            <i data-lucide="map"></i>
+
+            <select id="state-select" aria-describedby="state-help">
+              <option value="">Loading states...</option>
+            </select>
+
+            <i data-lucide="chevron-down" class="select-chevron"></i>
+          </div>
+          <span id="state-help" class="sr-only">Choose the state or Union Territory where help is needed.</span>
+
+          <!-- DISTRICT -->
+          <label class="field-label" for="district-select">
+            District
+          </label>
+
+          <div class="select-wrap">
+            <i data-lucide="map-pin"></i>
+
+            <select id="district-select" aria-describedby="district-help" disabled>
+              <option value="">Select a state first</option>
+            </select>
+
+            <i data-lucide="chevron-down" class="select-chevron"></i>
+          </div>
+          <span id="district-help" class="sr-only">Choose the relevant district.</span>
+
+          <!-- POLICE UNIT -->
+          <label class="field-label" for="unit-select">
+            Police / service unit
+          </label>
+
+          <div class="select-wrap">
+            <i data-lucide="building-2"></i>
+
+            <select id="unit-select" aria-describedby="unit-help" disabled>
+              <option value="">Select a district first</option>
+            </select>
+
+            <i data-lucide="chevron-down" class="select-chevron"></i>
+          </div>
+          <span id="unit-help" class="sr-only">Choose the relevant police or service unit.</span>
+
+          <!-- JURISDICTION -->
+          <label class="field-label" for="jurisdiction-select">
+            Jurisdiction
+          </label>
+
+          <div class="select-wrap">
+            <i data-lucide="route"></i>
+
+            <select id="jurisdiction-select" aria-describedby="jurisdiction-help" disabled>
+              <option value="">Select a service unit first</option>
+            </select>
+
+            <i data-lucide="chevron-down" class="select-chevron"></i>
+          </div>
+          <span id="jurisdiction-help" class="sr-only">Choose the jurisdiction used for routing this session.</span>
+
+          <div class="privacy-callout">
+            <span class="callout-icon">
+              <i data-lucide="eye-off"></i>
+            </span>
+
+            <div>
+              <strong>Start with minimal information</strong>
+              <span>
+                No phone number, email, Aadhaar, or permanent citizen
+                account is required to begin this demo workflow.
+              </span>
+            </div>
+          </div>
+
+          <div class="emergency-acknowledgement">
+            <input
+              id="emergency-acknowledgement"
+              name="emergencyAcknowledgement"
+              type="checkbox"
+              aria-describedby="emergency-acknowledgement-help"
+            >
+            <label for="emergency-acknowledgement">
+              I understand that PoliceConnect does not replace emergency
+              services and I should call 112 immediately for life-threatening
+              emergencies.
+            </label>
+            <p id="emergency-acknowledgement-help">
+              This acknowledgement is required before starting a communication session.
+            </p>
+          </div>
+
+          <button
+            class="primary-button"
+            id="find-officers"
+            type="button"
+            disabled
+          >
+            See available responders
+            <i data-lucide="arrow-up-right"></i>
+          </button>
+
+          <p class="quiet-note">
+            <i data-lucide="info"></i>
+            For emergencies, call <a href="tel:112">112</a>.
+            The platform should not replace emergency response services.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- RESPONDER LIST -->
+      <section class="officer-section" id="officers-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Jurisdiction-aware routing</p>
+            <h2>Available responders</h2>
+          </div>
+
+          <div class="availability">
+            <span class="status-pulse"></span>
+            <span id="officer-count">
+              Select a jurisdiction
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="officer-grid"
+          id="officer-grid"
+          aria-live="polite"
+        >
+          <div class="data-state">
+            <i data-lucide="map"></i>
+            <h3>Select your jurisdiction</h3>
+            <p>
+              Choose the state, district, service unit and jurisdiction
+              above to continue.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how-section">
+
+        <div class="how-intro">
+          <p class="eyebrow">Designed around citizen control</p>
+
+          <h2>You decide what to share.</h2>
+
+          <p>
+            The initial workflow is designed around progressive disclosure:
+            provide only what is necessary to establish a communication
+            session, then share additional information when appropriate.
+          </p>
+        </div>
+
+        <div class="steps-list">
+
+          <div class="step">
+            <span>01</span>
+            <div>
+              <h3>Select jurisdiction</h3>
+              <p>
+                Choose the relevant state, district, service unit and
+                jurisdiction.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <span>02</span>
+            <div>
+              <h3>Choose an available responder</h3>
+              <p>
+                The platform uses authorized backend assignments rather
+                than exposing personal officer contact details.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <span>03</span>
+            <div>
+              <h3>Communicate securely</h3>
+              <p>
+                Start a session and exchange messages through the platform.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>policeconnect / citizen communication infrastructure</span>
+      <span>Development demo · Not an emergency service</span>
+    </footer>
+
+  </div>
+
+  <!-- CHAT MODAL -->
+  <div
+    class="modal-backdrop"
+    id="chat-modal"
+    role="presentation"
+    aria-hidden="true"
+    aria-describedby="chat-modal-description"
+  >
+
+    <section
+      class="chat-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="chat-title"
+    >
+
+      <div class="chat-header">
+
+        <div class="chat-officer">
+
+          <div class="avatar" id="modal-avatar"></div>
+
+          <div>
+            <h2 id="chat-title">Responder</h2>
+
+            <p>
+              <span class="status-pulse"></span>
+              Secure session ·
+              <span id="modal-area">
+                Selected jurisdiction
+              </span>
+            </p>
+
+            <span class="demo-personnel-label" id="chat-modal-description">
+              Synthetic demo personnel. This is a development-only responder identity.
+            </span>
+          </div>
+
+        </div>
+
+        <button
+          class="icon-button close-modal"
+          type="button"
+          aria-label="Close chat"
+        >
+          <i data-lucide="x"></i>
+        </button>
+
+      </div>
+
+      <div
+  class="chat-body"
+  id="chat-body"
+  role="log"
+  aria-live="polite"
+  aria-relevant="additions"
+></div>
+
+
+      <div class="chat-privacy">
+        <i data-lucide="lock"></i>
+
+        Messages are exchanged through the platform.
+        Do not share sensitive information unless necessary.
+      </div>
+
+      <!-- CHAT ACTIONS -->
+      <div
+        class="chat-actions"
+        aria-label="Conversation actions"
+        role="group"
+      >
+
+        <button
+          class="chat-action"
+          id="call-officer"
+          type="button"
+        >
+          <i data-lucide="phone-call"></i>
+          <span>Request call</span>
+        </button>
+
+        <button
+  id="end-voice-call"
+  type="button"
+  class="call-control-button"
+  hidden
+>
+  🔴 End Call
+</button>
+
+        <button
+          class="chat-action"
+          id="video-call"
+          type="button"
+        >
+          <i data-lucide="video"></i>
+          <span>Request video</span>
+        </button>
+
+        <button
+          class="chat-action"
+          id="record-note"
+          type="button"
+        >
+          <i data-lucide="mic"></i>
+          <span>Voice note</span>
+        </button>
+
+        <label
+          class="chat-action"
+          for="media-input"
+        >
+          <i data-lucide="image-plus"></i>
+          <span>Media</span>
+
+          <input
+            id="media-input"
+            type="file"
+            accept="image/*,video/*"
+            hidden
+          >
+        </label>
+
+        <label
+          class="chat-action"
+          for="file-input"
+        >
+          <i data-lucide="paperclip"></i>
+          <span>File</span>
+
+          <input
+            id="file-input"
+            type="file"
+            hidden
+          >
+        </label>
+
+      </div>
+
+      <!-- COMPOSER -->
+      <form
+        class="chat-composer"
+        id="chat-form"
+      >
+        <input
+          id="chat-input"
+          type="text"
+          autocomplete="off"
+          maxlength="5000"
+          placeholder="Write what feels safe..."
+          aria-label="Message to responder"
+          aria-describedby="chat-input-help"
+        >
+
+        <button
+          class="send-button"
+          type="submit"
+          aria-label="Send message"
+        >
+          <i data-lucide="send"></i>
+        </button>
+      </form>
+      <span id="chat-input-help" class="sr-only">
+        Enter a message of up to 5000 characters.
+      </span>
+
+      <div class="chat-footer">
+
+        <button
+          type="button"
+          class="text-button"
+          id="share-details"
+        >
+          <i data-lucide="user-round-plus"></i>
+          I am ready to share details
+        </button>
+
+        <button
+          type="button"
+          class="end-button"
+          id="end-chat"
+        >
+          <i data-lucide="log-out"></i>
+          End session
+        </button>
+
+      </div>
+
+    </section>
+  </div>
+
+  <!-- TOAST -->
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  >
+    <i data-lucide="check-circle-2"></i>
+    <span></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

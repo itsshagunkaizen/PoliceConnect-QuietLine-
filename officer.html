@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoliceConnect — Officer Console</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .officer-app {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 5.4vw 50px;
+    }
+
+    .officer-topbar {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      border-bottom: 1px solid rgba(23,42,42,.11);
+    }
+
+    .officer-identity {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .officer-avatar {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--mint-dark);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+    }
+
+    .officer-identity h1 {
+      font-size: 18px;
+      letter-spacing: -.6px;
+      margin: 0 0 3px;
+    }
+
+    .officer-identity p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .officer-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .demo-badge {
+      padding: 7px 10px;
+      background: #fff3d7;
+      color: #765b16;
+      border: 1px solid #ead69c;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .logout-button {
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 9px 13px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .logout-button:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .officer-main {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 20px;
+      padding-top: 38px;
+    }
+
+    .inbox-panel,
+    .conversation-panel {
+      background: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      letter-spacing: -.7px;
+    }
+
+    .panel-count {
+      color: var(--mint-dark);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .session-list {
+      min-height: 600px;
+      max-height: calc(100vh - 190px);
+      overflow-y: auto;
+    }
+
+    .session-empty {
+      padding: 45px 25px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .session-card {
+      display: block;
+      width: 100%;
+      padding: 18px 20px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .session-card:hover,
+    .session-card.active {
+      background: #edf7f0;
+    }
+
+    .session-card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .session-label {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .session-status {
+      color: var(--mint-dark);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .session-meta {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .conversation-panel {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 680px;
+    }
+
+    .conversation-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .conversation-title {
+      margin: 0 0 5px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      letter-spacing: -.7px;
+    }
+
+    .conversation-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .conversation-notice {
+      margin: 14px 24px 0;
+      padding: 11px 13px;
+      background: #fff8e5;
+      border: 1px solid #eadfb9;
+      color: #6d5b24;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .officer-chat-body {
+      flex: 1;
+      min-height: 400px;
+      max-height: calc(100vh - 360px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 24px;
+      background: var(--white);
+    }
+
+    .chat-placeholder {
+      margin: auto;
+      max-width: 330px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .officer-message {
+      align-self: flex-end;
+      max-width: 78%;
+      padding: 12px 14px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .citizen-message {
+      align-self: flex-start;
+      max-width: 78%;
+      padding: 12px 14px;
+      background: #edf7f0;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message-time {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .officer-message .message-time {
+      color: #a5b7ae;
+    }
+
+    .message-type {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--coral);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .officer-composer {
+      display: flex;
+      gap: 9px;
+      padding: 15px 20px;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+
+    .officer-composer input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid var(--line);
+      outline: 0;
+      padding: 12px;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .officer-composer input:focus {
+      border-color: var(--mint-dark);
+    }
+
+    .officer-send {
+      border: 0;
+      padding: 0 20px;
+      background: var(--coral);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .officer-send:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .conversation-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px 17px;
+      background: var(--white);
+    }
+
+    .request-action {
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 8px 11px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .request-action:hover {
+      border-color: var(--mint-dark);
+      color: var(--mint-dark);
+    }
+
+    .close-session {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .close-session:hover {
+      color: var(--coral);
+    }
+
+    @media (max-width: 900px) {
+      .officer-main {
+        grid-template-columns: 1fr;
+      }
+
+      .session-list {
+        min-height: 220px;
+        max-height: 300px;
+      }
+
+      .conversation-panel {
+        min-height: 620px;
+      }
+
+      .officer-chat-body {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .officer-app {
+        padding: 0 20px 30px;
+      }
+
+      .officer-topbar {
+        min-height: 75px;
+      }
+
+      .officer-top-actions .demo-badge {
+        display: none;
+      }
+
+      .officer-main {
+        padding-top: 22px;
+      }
+
+      .officer-chat-body {
+        padding: 17px;
+      }
+
+      .officer-message,
+      .citizen-message {
+        max-width: 88%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="officer-app">
+
+    <header class="officer-topbar">
+      <div class="brand">
+        <span class="brand-mark">P</span>
+        <span>Police<span>Connect</span></span>
+      </div>
+
+      <div class="officer-identity">
+        <div class="officer-avatar" id="officer-avatar">DO</div>
+
+        <div>
+          <h1 id="officer-name">Officer Console</h1>
+          <p id="officer-role">Loading officer profile...</p>
+        </div>
+      </div>
+
+      <div class="officer-top-actions">
+        <span class="demo-badge">Demo Environment</span>
+        <button class="logout-button" id="logout-button" type="button">
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <main class="officer-main">
+
+      <section class="inbox-panel">
+
+        <div class="panel-header">
+          <h2>Citizen Inbox</h2>
+          <span class="panel-count" id="session-count">0 OPEN</span>
+        </div>
+
+        <div class="session-list" id="session-list">
+          <div class="session-empty">
+            Loading assigned sessions...
+          </div>
+        </div>
+
+      </section>
+
+      <section class="conversation-panel">
+
+        <div class="conversation-header">
+          <h2 class="conversation-title" id="conversation-title">
+            Select a conversation
+          </h2>
+
+          <p class="conversation-meta" id="conversation-meta">
+            Choose an active citizen session from the inbox.
+          </p>
+        </div>
+
+        <div class="conversation-notice">
+          Citizen communications may contain sensitive information.
+          Handle messages and submitted material according to the
+          applicable department policy, authorization, retention rules,
+          and audit requirements.
+        </div>
+
+        <div class="officer-chat-body" id="officer-chat-body">
+          <div class="chat-placeholder">
+            No conversation selected.<br>
+            Select an open citizen session to view its messages.
+          </div>
+        </div>
+
+        <div class="officer-composer">
+          <input
+            id="officer-message-input"
+            type="text"
+            placeholder="Reply to citizen..."
+            autocomplete="off"
+            disabled
+          >
+
+          <button
+            id="officer-send-button"
+            class="officer-send"
+            type="button"
+            disabled
+          >
+            Send
+          </button>
+        </div>
+
+        <div class="conversation-actions">
+          <button
+            id="voice-request-button"
+            class="request-action"
+            type="button"
+            disabled
+          >
+            Request voice connection
+          </button>
+
+          <button
+            id="close-session-button"
+            class="close-session"
+            type="button"
+            disabled
+          >
+            Close session
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>PoliceConnect • Officer Console</span>
+      <span>Authorized access only</span>
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/officer.js"></script>
+
+</body>
+</html>

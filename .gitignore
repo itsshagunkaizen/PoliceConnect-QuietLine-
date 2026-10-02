@@ -1,0 +1,24 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+uploads/
+logs/
+*.log
+
+.DS_Store
+Thumbs.db
+
+# Local test / backup files
+isolation-test.txt
+mime-test.txt
+test-attachment.txt
+test-attachment-2.txt
+verify-output.txt
+server.before-attachment-download.js
+server.before-attachments.js
+server.before-scan-route.js
+server.prototype.backup.js
+socket-test.js
+test/
