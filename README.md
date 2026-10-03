@@ -21,7 +21,7 @@ psql $env:DATABASE_URL -f schema.sql
 npm start
 ```
 
-Open `http://localhost:8080`. The app shows no officers until verified database records exist.
+Open `http://localhost:8090`. The app shows no officers until verified database records exist.
 
 ## Data rules
 
